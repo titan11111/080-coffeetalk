@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>コーヒーショップ経営ゲーム</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- ヘッダー -->
+        <header class="game-header">
+            <h1>☕ コーヒーショップ経営ゲーム</h1>
+        </header>
+
+        <!-- ステータスバー -->
+        <div class="status-bar">
+            <div class="status-item">
+                <span class="status-label">満足度:</span>
+                <span class="status-value" id="satisfaction">50</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">売上:</span>
+                <span class="status-value" id="sales">100</span>円
+            </div>
+            <div class="status-item">
+                <span class="status-label">人気:</span>
+                <span class="status-value" id="popularity">10</span>
+            </div>
+            <div class="status-item">
+                <button class="sound-toggle-btn" id="sound-toggle-btn">🔊 ON</button>
+            </div>
+        </div>
+
+        <!-- ゲーム画面 -->
+        <div class="game-screen">
+            <!-- スタート画面 -->
+            <div id="start-screen" class="screen active">
+                <div class="welcome-box">
+                    <h2>ようこそ!</h2>
+                    <p>あなたはコーヒーショップの店長です。</p>
+                    <p>お客さんの質問に正しく答えて、</p>
+                    <p>お店を人気店にしよう!</p>
+                    <button class="start-btn" id="start-game-btn">ゲームスタート</button>
+                </div>
+            </div>
+
+            <!-- ペルソナ選択画面 -->
+            <div id="persona-screen" class="screen">
+                <h2>お客さんを選んでね!</h2>
+                <div class="persona-grid" id="persona-grid">
+                    <!-- JavaScriptで生成 -->
+                </div>
+            </div>
+
+            <!-- 会話画面 -->
+            <div id="conversation-screen" class="screen">
+                <div class="customer-info">
+                    <div class="customer-avatar" id="customer-avatar">👤</div>
+                    <div class="customer-details">
+                        <h3 id="customer-name">お客さん</h3>
+                        <p id="customer-description">お客さんの説明</p>
+                    </div>
+                </div>
+
+                <div class="conversation-box">
+                    <div class="customer-message" id="customer-message">
+                        お客さんのセリフがここに表示されます
+                    </div>
+                </div>
+
+                <div class="question-info">
+                    <span class="question-counter" id="question-counter">質問 1/10</span>
+                </div>
+
+                <div class="choices-container" id="choices-container">
+                    <!-- JavaScriptで生成 -->
+                </div>
+
+                <button class="back-btn" id="back-to-persona-btn">お客さん選択に戻る</button>
+            </div>
+
+            <!-- 結果画面 -->
+            <div id="result-screen" class="screen">
+                <div class="result-box">
+                    <h2 id="result-title">結果発表!</h2>
+                    <div class="result-content">
+                        <p class="result-text" id="result-text"></p>
+                        <div class="score-display">
+                            <div class="score-item">
+                                <span class="score-label">正解数:</span>
+                                <span class="score-value" id="correct-count">0</span>/10
+                            </div>
+                        </div>
+                        <div class="final-status">
+                            <div class="final-status-item">
+                                <span>満足度:</span>
+                                <span id="final-satisfaction">50</span>
+                            </div>
+                            <div class="final-status-item">
+                                <span>売上:</span>
+                                <span id="final-sales">100</span>円
+                            </div>
+                            <div class="final-status-item">
+                                <span>人気:</span>
+                                <span id="final-popularity">10</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="result-buttons">
+                        <button class="result-btn" id="play-again-btn">もう一度遊ぶ</button>
+                        <button class="result-btn secondary" id="change-customer-btn">別のお客さんを選ぶ</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- フィードバック表示 -->
+            <div class="feedback-overlay" id="feedback-overlay">
+                <div class="feedback-box" id="feedback-box">
+                    <div class="feedback-icon" id="feedback-icon">✓</div>
+                    <p class="feedback-message" id="feedback-message"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- フッター -->
+        <footer class="game-footer">
+            <p>コーヒーの知識を学びながら楽しく遊ぼう!</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
